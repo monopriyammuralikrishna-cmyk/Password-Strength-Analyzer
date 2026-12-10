@@ -1,240 +1,219 @@
 
-
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
+
 body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #e6ddff, #c8d8ff);
-    padding: 20px;
+    padding: 30px 15px;
+    color: #333;
 }
 
 .container {
-    width: 100%;
     max-width: 700px;
-    background: white;
+    margin: auto;
+    background: #ffffff;
     padding: 35px;
     border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 h1 {
     text-align: center;
-    color: #263b5b;
-    font-size: 30px;
-    margin-bottom: 12px;
+    color: #5835a5;
+    margin-bottom: 10px;
 }
 
 .subtitle {
     text-align: center;
-    color: #777;
-    font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 30px;
+    color: #666;
+    margin-bottom: 25px;
 }
 
-.password-section label {
-    display: block;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.password-input {
+.password-box {
     display: flex;
     gap: 8px;
+    margin-bottom: 18px;
 }
 
-.password-input input {
+.password-box input {
     flex: 1;
     min-width: 0;
-    padding: 13px;
-    border: 1px solid #ccc;
+    padding: 14px;
+    border: 2px solid #ddd;
     border-radius: 8px;
-    outline: none;
-    font-size: 15px;
+    font-size: 16px;
 }
 
-.password-input input:focus {
-    border-color: #7655c9;
-}
-
-.password-input button {
-    padding: 10px 15px;
+button {
     border: none;
     border-radius: 8px;
-    background: #e8e0ff;
-    color: #563c9b;
+    padding: 12px 18px;
+    background: #6844b5;
+    color: white;
+    font-size: 14px;
     cursor: pointer;
-    font-weight: bold;
+    transition: 0.3s;
 }
 
-.strength-section {
-    margin-top: 25px;
+button:hover {
+    background: #4e2d91;
 }
 
-.strength-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+#checkButton {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.strength-section,
+.requirements,
+.suggestion-section,
+.alternative-section {
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #5835a5;
     margin-bottom: 12px;
 }
 
-.strength-heading h3,
-.requirements h3,
-.suggestion-box h3 {
-    color: #333;
-    font-size: 18px;
+.strength-bar {
+    height: 12px;
+    width: 100%;
+    background: #e5e5e5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#strengthFill {
+    height: 100%;
+    width: 0%;
+    background: #dc3545;
+    transition: 0.3s;
 }
 
 #strengthText {
     font-weight: bold;
-    color: #7655c9;
 }
 
-.strength-bar {
-    width: 100%;
-    height: 12px;
-    background: #eee;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#strengthFill {
-    width: 0%;
-    height: 100%;
-    border-radius: 10px;
-    transition: width 0.3s ease;
-}
-
-.requirements {
-    margin-top: 25px;
-    padding: 20px;
-    background: #f5f4fa;
-    border-radius: 12px;
-}
-
-.requirements ul {
-    list-style: none;
-    margin-top: 14px;
-}
-
-.requirements li {
-    margin-bottom: 12px;
-    color: #c75b5b;
-    font-size: 15px;
-}
-
-.requirements li::before {
-    content: "✗";
-    color: #e74c3c;
-    font-weight: bold;
-    margin-right: 10px;
-}
-
-.requirements li.valid {
-    color: #27ae60;
-}
-
-.requirements li.valid::before {
-    content: "✓";
-    color: #27ae60;
-}
-
-.suggestion-box {
-    margin-top: 25px;
-    padding: 18px;
-    background: #f4f0ff;
-    border-radius: 10px;
-}
-
-.suggestion-box h3 {
-    margin-bottom: 8px;
-    color: #563c9b;
-}
-
-.suggestion-box p {
+.requirements p {
+    padding: 7px 0;
     color: #555;
-    font-size: 14px;
+}
+
+#suggestion {
+    background: #f3efff;
+    padding: 15px;
+    border-radius: 8px;
     line-height: 1.6;
 }
 
-#generateButton {
-    width: 100%;
-    margin-top: 25px;
+/* Stronger Password Alternative */
+.alternative-section {
+    background: #f0eaff;
+    border: 2px solid #d5c6ff;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.alternative-section h3 {
+    margin-bottom: 12px;
+}
+
+.alternative-section p {
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.alternative-password-box {
+    background: white;
+    border: 1px solid #c8b6f0;
+    border-radius: 8px;
     padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: #7655c9;
-    color: white;
-    font-size: 17px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+#alternativePassword {
     font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
+    color: #4e2d91;
+    letter-spacing: 1px;
+    font-size: 17px;
 }
 
-#generateButton:hover {
-    background: #563c9b;
+#copyAlternative,
+#generateAlternative {
+    margin: 5px 5px 5px 0;
 }
 
-/* Password Security Section */
-
-.security-info {
-    margin-top: 35px;
+#copyMessage {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #27834a;
 }
 
-.security-info h2 {
-    color: #46327e;
-    font-size: 22px;
+/* Security Information */
+.security-section {
+    margin-top: 30px;
+}
+
+.security-section h2 {
+    color: #5835a5;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .security-card {
-    background: #f4f0ff;
+    background: #f7f5fc;
+    border-left: 4px solid #6844b5;
     padding: 18px;
-    border-radius: 10px;
+    border-radius: 8px;
     margin-bottom: 15px;
-}
-
-.security-card h3 {
-    color: #563c9b;
-    font-size: 17px;
-    margin-bottom: 10px;
 }
 
 .security-card p {
     color: #555;
-    font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
-.footer {
+footer {
     text-align: center;
     margin-top: 25px;
-    color: #888;
+    color: #777;
     font-size: 13px;
-    line-height: 1.5;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 500px) {
     .container {
-        padding: 25px 18px;
+        padding: 22px;
     }
 
-    h1 {
-        font-size: 24px;
+    .password-box {
+        flex-wrap: wrap;
     }
 
-    .security-info h2 {
-        font-size: 19px;
+    .password-box input {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .password-box button {
+        width: 100%;
+    }
+
+    #copyAlternative,
+    #generateAlternative {
+        width: 100%;
+        margin: 5px 0;
     }
 }
+
+
 
