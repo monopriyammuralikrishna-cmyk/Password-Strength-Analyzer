@@ -1,194 +1,224 @@
 
 const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
+const toggleButton = document.getElementById("togglePassword");
+const checkButton = document.getElementById("checkButton");
+
 const strengthText = document.getElementById("strengthText");
 const strengthFill = document.getElementById("strengthFill");
+
 const suggestion = document.getElementById("suggestion");
-const checkButton = document.getElementById("generateButton");
 
-const lengthCheck = document.getElementById("length");
-const uppercaseCheck = document.getElementById("uppercase");
-const lowercaseCheck = document.getElementById("lowercase");
-const numberCheck = document.getElementById("number");
-const specialCheck = document.getElementById("special");
+const alternativeSection = document.getElementById("alternativeSection");
+const alternativePassword = document.getElementById("alternativePassword");
+const copyAlternative = document.getElementById("copyAlternative");
+const generateAlternative = document.getElementById("generateAlternative");
+const copyMessage = document.getElementById("copyMessage");
 
-// Create a separate breach result area
-const breachResult = document.createElement("p");
-breachResult.id = "breachResult";
-breachResult.style.marginTop = "15px";
-breachResult.style.fontSize = "14px";
-breachResult.style.lineHeight = "1.6";
-suggestion.parentNode.appendChild(breachResult);
+let currentAlternative = "";
 
-// Show or hide password
-togglePassword.addEventListener("click", function () {
+toggleButton.addEventListener("click", function () {
     if (passwordInput.type === "password") {
         passwordInput.type = "text";
-        togglePassword.textContent = "Hide";
+        toggleButton.textContent = "Hide";
     } else {
         passwordInput.type = "password";
-        togglePassword.textContent = "Show";
+        toggleButton.textContent = "Show";
     }
 });
 
-// Convert password into SHA-1 hash locally
+function updateRequirement(id, condition, message) {
+    const element = document.getElementById(id);
+    element.textContent = (condition ? "✅ " : "❌ ") + message;
+}
+
+function generateStrongPassword() {
+    const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lower = "abcdefghijklmnopqrstuvwxyz";
+    const numbers = "0123456789";
+    const special = "!@#$%^&*";
+    const all = upper + lower + numbers + special;
+
+    const randomIndex = (max) => {
+        const values = new Uint32Array(1);
+        const limit = Math.floor(4294967296 / max) * max;
+
+        do {
+            crypto.getRandomValues(values);
+        } while (values[0] >= limit);
+
+        return values[0] % max;
+    };
+
+    const characters = [
+        upper[randomIndex(upper.length)],
+        lower[randomIndex(lower.length)],
+        numbers[randomIndex(numbers.length)],
+        special[randomIndex(special.length)]
+    ];
+
+    while (characters.length < 16) {
+        characters.push(all[randomIndex(all.length)]);
+    }
+
+    for (let i = characters.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [characters[i], characters[j]] = [characters[j], characters[i]];
+    }
+
+    return characters.join("");
+}
+
+function showAlternative() {
+    currentAlternative = generateStrongPassword();
+    alternativePassword.textContent = currentAlternative;
+    copyMessage.textContent = "";
+    alternativeSection.style.display = "block";
+}
+
+generateAlternative.addEventListener("click", showAlternative);
+
+copyAlternative.addEventListener("click", async function () {
+    try {
+        await navigator.clipboard.writeText(currentAlternative);
+        copyMessage.textContent = "Password copied successfully!";
+    } catch (error) {
+        copyMessage.textContent = "Copy failed. Please copy it manually.";
+    }
+});
+
 async function createSHA1(password) {
     const data = new TextEncoder().encode(password);
-    const hashBuffer = await crypto.subtle.digest("SHA-1", data);
+    const hash = await crypto.subtle.digest("SHA-1", data);
 
-    return Array.from(new Uint8Array(hashBuffer))
+    return Array.from(new Uint8Array(hash))
         .map(byte => byte.toString(16).padStart(2, "0"))
         .join("")
         .toUpperCase();
 }
 
-// Check password against known breached passwords
 async function checkBreachedPassword(password) {
-    breachResult.textContent = "Checking known data breaches...";
-    breachResult.style.color = "#7655c9";
+    const breachId = "breachResult";
+    let result = document.getElementById(breachId);
+
+    if (!result) {
+        result = document.createElement("p");
+        result.id = breachId;
+        suggestion.appendChild(result);
+    }
+
+    result.textContent = "Checking known password breaches...";
 
     try {
         const hash = await createSHA1(password);
-
         const prefix = hash.substring(0, 5);
         const suffix = hash.substring(5);
 
         const response = await fetch(
-            `https://api.pwnedpasswords.com/range/${prefix}`
+            "https://api.pwnedpasswords.com/range/" + prefix
         );
 
         if (!response.ok) {
-            throw new Error("Breach service unavailable");
+            throw new Error("Breach check unavailable");
         }
 
-        const results = await response.text();
+        const data = await response.text();
 
-        const match = results
-            .split(/\r?\n/)
-            .find(line => line.split(":")[0] === suffix);
+        const found = data.split("\n").some(line => {
+            const parts = line.trim().split(":");
+            return parts[0] === suffix && Number(parts[1]) > 0;
+        });
 
-        if (match) {
-            const count = Number(match.split(":")[1]);
-
-            breachResult.textContent =
-                `Warning! This password has appeared in known data breaches ${count.toLocaleString()} times. Please choose another password.`;
-
-            breachResult.style.color = "#e74c3c";
+        if (found) {
+            result.textContent =
+                "⚠️ This password has appeared in known data breaches. Do not use it.";
+            result.style.color = "#dc3545";
         } else {
-            breachResult.textContent =
-                "Good news! This password was not found in the known breached-password database. This does not guarantee that it has never been exposed.";
-
-            breachResult.style.color = "#27ae60";
+            result.textContent =
+                "✅ This password was not found in the checked breach database.";
+            result.style.color = "#27834a";
         }
-
     } catch (error) {
-        breachResult.textContent =
-            "Unable to check data breaches right now. Please try again later.";
-
-        breachResult.style.color = "#e67e22";
+        result.textContent =
+            "Breach check is currently unavailable. Please try again later.";
+        result.style.color = "#d97706";
     }
 }
 
-// Check password only when button is clicked
 async function checkPassword() {
     const password = passwordInput.value;
 
     if (password.length === 0) {
-        strengthText.textContent = "Not Entered";
-        strengthFill.style.width = "0%";
-        suggestion.textContent = "Please enter a password first.";
-        breachResult.textContent = "";
-
-        [
-            lengthCheck,
-            uppercaseCheck,
-            lowercaseCheck,
-            numberCheck,
-            specialCheck
-        ].forEach(item => item.classList.remove("valid"));
-
+        alert("Please enter a password first.");
         return;
     }
 
     checkButton.disabled = true;
     checkButton.textContent = "Checking...";
 
+    alternativeSection.style.display = "none";
+    currentAlternative = "";
+
+    const hasLength = password.length >= 8;
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+
+    updateRequirement("length", hasLength, "At least 8 characters");
+    updateRequirement("uppercase", hasUppercase, "One uppercase letter");
+    updateRequirement("lowercase", hasLowercase, "One lowercase letter");
+    updateRequirement("number", hasNumber, "One number");
+    updateRequirement("special", hasSpecial, "One special character");
+
+    const score = [
+        hasLength,
+        hasUppercase,
+        hasLowercase,
+        hasNumber,
+        hasSpecial
+    ].filter(Boolean).length;
+
+    if (score <= 2) {
+        strengthText.textContent = "Weak Password";
+        strengthFill.style.width = "33%";
+        strengthFill.style.background = "#dc3545";
+    } else if (score <= 4) {
+        strengthText.textContent = "Medium Password";
+        strengthFill.style.width = "66%";
+        strengthFill.style.background = "#ffc107";
+    } else {
+        strengthText.textContent = "Strong Password";
+        strengthFill.style.width = "100%";
+        strengthFill.style.background = "#28a745";
+    }
+
+    let messages = [];
+
+    if (!hasLength) messages.push("Use at least 8 characters.");
+    if (!hasUppercase) messages.push("Add an uppercase letter.");
+    if (!hasLowercase) messages.push("Add a lowercase letter.");
+    if (!hasNumber) messages.push("Add a number.");
+    if (!hasSpecial) messages.push("Add a special character.");
+
+    if (messages.length > 0) {
+        suggestion.innerHTML =
+            "<strong>Improve your password:</strong><ul>" +
+            messages.map(message => "<li>" + message + "</li>").join("") +
+            "</ul>";
+    } else {
+        suggestion.innerHTML =
+            "✅ Your password meets all five basic requirements.";
+    }
+
+    showAlternative();
+
     try {
-        const checks = [
-            {
-                element: lengthCheck,
-                passed: password.length >= 8,
-                message: "Use at least 8 characters."
-            },
-            {
-                element: uppercaseCheck,
-                passed: /[A-Z]/.test(password),
-                message: "Add at least one uppercase letter (A-Z)."
-            },
-            {
-                element: lowercaseCheck,
-                passed: /[a-z]/.test(password),
-                message: "Add at least one lowercase letter (a-z)."
-            },
-            {
-                element: numberCheck,
-                passed: /[0-9]/.test(password),
-                message: "Add at least one number (0-9)."
-            },
-            {
-                element: specialCheck,
-                passed: /[^A-Za-z0-9]/.test(password),
-                message: "Add at least one special character (@, #, $)."
-            }
-        ];
-
-        checks.forEach(check => {
-            check.element.classList.toggle("valid", check.passed);
-        });
-
-        const score = checks.filter(check => check.passed).length;
-
-        const missingSuggestions = checks
-            .filter(check => !check.passed)
-            .map(check => check.message);
-
-        if (score <= 2) {
-            strengthText.textContent = "Weak";
-            strengthFill.style.width = "25%";
-            strengthFill.style.backgroundColor = "#e74c3c";
-        } else if (score <= 4) {
-            strengthText.textContent = "Medium";
-            strengthFill.style.width = "65%";
-            strengthFill.style.backgroundColor = "#f39c12";
-        } else {
-            strengthText.textContent = "Strong";
-            strengthFill.style.width = "100%";
-            strengthFill.style.backgroundColor = "#27ae60";
-        }
-
-        if (missingSuggestions.length > 0) {
-            suggestion.textContent =
-                "Your password needs improvement. " +
-                missingSuggestions.join(" ") +
-                " Use a unique password for every account.";
-        } else {
-            suggestion.textContent =
-                "Excellent! Your password meets all five requirements. " +
-                "Remember to use a unique password for every account.";
-        }
-
-        // Check for exposed passwords
         await checkBreachedPassword(password);
-
-    } catch (error) {
-        breachResult.textContent =
-            "Something went wrong while checking the password.";
     } finally {
         checkButton.disabled = false;
         checkButton.textContent = "Check Password";
     }
 }
 
-// Run only when Check Password is clicked
 checkButton.addEventListener("click", checkPassword);
 
