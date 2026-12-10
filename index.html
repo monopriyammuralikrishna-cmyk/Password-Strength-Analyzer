@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Password Strength Analyzer</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,119 +13,64 @@
     <div class="container">
 
         <h1>Password Strength Analyzer</h1>
-
         <p class="subtitle">
-            Check how strong your password is!
+            Check how strong your password is and get suggestions to improve it.
         </p>
 
-        <!-- Original Password Input -->
+        <div class="password-section">
+            <label for="password">Enter Your Password</label>
 
-        <div class="password-box">
+            <div class="password-input">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create your own password"
+                    autocomplete="new-password"
+                >
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                autocomplete="off"
-            >
-
-            <button id="togglePassword" type="button">
-                Show
-            </button>
-
+                <button type="button" id="togglePassword">
+                    Show
+                </button>
+            </div>
         </div>
 
-        <!-- Password Strength -->
-
         <div class="strength-section">
-
             <div class="strength-heading">
                 <h3>Password Strength</h3>
-
-                <span id="strengthText">
-                    Not Entered
-                </span>
+                <span id="strengthText">Not Entered</span>
             </div>
 
             <div class="strength-bar">
                 <div id="strengthFill"></div>
             </div>
-
         </div>
-
-        <!-- Password Requirements -->
 
         <div class="requirements">
-
-            <h2>Password Requirements</h2>
+            <h3>Password Requirements</h3>
 
             <ul>
-                <li id="length">✗ At least 8 characters</li>
-
-                <li id="uppercase">✗ One uppercase letter</li>
-
-                <li id="lowercase">✗ One lowercase letter</li>
-
-                <li id="number">✗ One number</li>
-
-                <li id="special">✗ One special character</li>
+                <li id="length">At least 8 characters</li>
+                <li id="uppercase">One uppercase letter (A-Z)</li>
+                <li id="lowercase">One lowercase letter (a-z)</li>
+                <li id="number">One number (0-9)</li>
+                <li id="special">One special character (@, #, $, etc.)</li>
             </ul>
-
         </div>
 
-        <!-- Suggestions -->
-
-        <div class="suggestions">
-
-            <h2>Suggestions</h2>
-
+        <div class="suggestion-box">
+            <h3>Suggestions</h3>
             <p id="suggestion">
-                Enter a password to see suggestions.
+                Enter your password to check its strength.
             </p>
-
         </div>
 
-        <!-- Generate Password Button -->
-
-        <button id="generateButton" type="button">
-            Generate Strong Password
+        <button type="button" id="generateButton">
+            Check Password
         </button>
 
-        <!-- Separate Generated Password -->
-
-        <div class="generated-box" id="generatedBox" hidden>
-
-            <h2>Generated Strong Password</h2>
-
-            <p>
-                Here is a new strong password for you:
-            </p>
-
-            <div class="generated-password">
-
-                <input
-                    type="text"
-                    id="generatedPassword"
-                    readonly
-                >
-
-                <button id="copyButton" type="button">
-                    Copy
-                </button>
-
-            </div>
-
-            <p id="copyMessage">
-                Your new password is ready!
-            </p>
-
-        </div>
-
-        <!-- Footer -->
-
-        <footer>
-            Stay Safe. Stay Secure.
-        </footer>
+        <p class="footer">
+            Create a strong password to help protect your accounts.
+        </p>
 
     </div>
 
@@ -135,3 +78,4 @@
 
 </body>
 </html>
+
