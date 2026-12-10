@@ -4,59 +4,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Password Strength Analyzer</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="container">
 
         <h1>Password Strength Analyzer</h1>
-        <p class="subtitle">Check how strong your password is!</p>
+
+        <p class="subtitle">
+            Check how strong your password is!
+        </p>
+
+        <!-- Original Password Input -->
 
         <div class="password-box">
-            <input type="password" id="password"
-                placeholder="Enter your password">
 
-            <button id="togglePassword" type="button">Show</button>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="off"
+            >
+
+            <button id="togglePassword" type="button">
+                Show
+            </button>
+
         </div>
 
+        <!-- Password Strength -->
+
         <div class="strength-section">
-            <div class="strength-info">
-                <span>Password Strength</span>
-                <span id="strengthText">Not Entered</span>
+
+            <div class="strength-heading">
+                <h3>Password Strength</h3>
+
+                <span id="strengthText">
+                    Not Entered
+                </span>
             </div>
 
             <div class="strength-bar">
                 <div id="strengthFill"></div>
             </div>
+
         </div>
+
+        <!-- Password Requirements -->
 
         <div class="requirements">
-            <h3>Password Requirements</h3>
 
-            <p id="length">✗ At least 8 characters</p>
-            <p id="uppercase">✗ One uppercase letter</p>
-            <p id="lowercase">✗ One lowercase letter</p>
-            <p id="number">✗ One number</p>
-            <p id="special">✗ One special character</p>
+            <h2>Password Requirements</h2>
+
+            <ul>
+                <li id="length">✗ At least 8 characters</li>
+
+                <li id="uppercase">✗ One uppercase letter</li>
+
+                <li id="lowercase">✗ One lowercase letter</li>
+
+                <li id="number">✗ One number</li>
+
+                <li id="special">✗ One special character</li>
+            </ul>
+
         </div>
 
+        <!-- Suggestions -->
+
         <div class="suggestions">
-            <h3>Suggestions</h3>
+
+            <h2>Suggestions</h2>
+
             <p id="suggestion">
                 Enter a password to see suggestions.
             </p>
+
         </div>
+
+        <!-- Generate Password Button -->
 
         <button id="generateButton" type="button">
             Generate Strong Password
         </button>
 
-        <p class="footer">Stay Safe. Stay Secure.</p>
+        <!-- Separate Generated Password -->
+
+        <div class="generated-box" id="generatedBox" hidden>
+
+            <h2>Generated Strong Password</h2>
+
+            <p>
+                Here is a new strong password for you:
+            </p>
+
+            <div class="generated-password">
+
+                <input
+                    type="text"
+                    id="generatedPassword"
+                    readonly
+                >
+
+                <button id="copyButton" type="button">
+                    Copy
+                </button>
+
+            </div>
+
+            <p id="copyMessage">
+                Your new password is ready!
+            </p>
+
+        </div>
+
+        <!-- Footer -->
+
+        <footer>
+            Stay Safe. Stay Secure.
+        </footer>
 
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
