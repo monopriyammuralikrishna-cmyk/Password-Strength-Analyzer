@@ -1,4 +1,5 @@
 
+
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const strengthText = document.getElementById("strengthText");
@@ -12,7 +13,6 @@ const lowercaseCheck = document.getElementById("lowercase");
 const numberCheck = document.getElementById("number");
 const specialCheck = document.getElementById("special");
 
-// Show or hide password
 togglePassword.addEventListener("click", function () {
     if (passwordInput.type === "password") {
         passwordInput.type = "text";
@@ -23,65 +23,78 @@ togglePassword.addEventListener("click", function () {
     }
 });
 
-// Check password strength
 function checkPassword() {
     const password = passwordInput.value;
 
     if (password.length === 0) {
         strengthText.textContent = "Not Entered";
         strengthFill.style.width = "0%";
-        suggestion.textContent = "Enter your password to check its strength.";
+        suggestion.textContent =
+            "Enter your password to check its strength.";
 
-        [lengthCheck, uppercaseCheck, lowercaseCheck, numberCheck, specialCheck]
-            .forEach(item => item.classList.remove("valid"));
+        [
+            lengthCheck,
+            uppercaseCheck,
+            lowercaseCheck,
+            numberCheck,
+            specialCheck
+        ].forEach(item => item.classList.remove("valid"));
 
         return;
     }
 
-    const hasLength = password.length >= 8;
-    const hasUppercase = /[A-Z]/.test(password);
-    const hasLowercase = /[a-z]/.test(password);
-    const hasNumber = /[0-9]/.test(password);
-    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+    const checks = [
+        { element: lengthCheck, passed: password.length >= 8,
+          message: "Use at least 8 characters." },
 
-    lengthCheck.classList.toggle("valid", hasLength);
-    uppercaseCheck.classList.toggle("valid", hasUppercase);
-    lowercaseCheck.classList.toggle("valid", hasLowercase);
-    numberCheck.classList.toggle("valid", hasNumber);
-    specialCheck.classList.toggle("valid", hasSpecial);
+        { element: uppercaseCheck, passed: /[A-Z]/.test(password),
+          message: "Add at least one uppercase letter (A-Z)." },
 
-    const score = [
-        hasLength,
-        hasUppercase,
-        hasLowercase,
-        hasNumber,
-        hasSpecial
-    ].filter(Boolean).length;
+        { element: lowercaseCheck, passed: /[a-z]/.test(password),
+          message: "Add at least one lowercase letter (a-z)." },
+
+        { element: numberCheck, passed: /[0-9]/.test(password),
+          message: "Add at least one number (0-9)." },
+
+        { element: specialCheck, passed: /[^A-Za-z0-9]/.test(password),
+          message: "Add at least one special character (@, #, $)." }
+    ];
+
+    checks.forEach(check => {
+        check.element.classList.toggle("valid", check.passed);
+    });
+
+    const score = checks.filter(check => check.passed).length;
+    const missingSuggestions = checks
+        .filter(check => !check.passed)
+        .map(check => check.message);
 
     if (score <= 2) {
         strengthText.textContent = "Weak";
         strengthFill.style.width = "25%";
         strengthFill.style.backgroundColor = "#e74c3c";
-        suggestion.textContent =
-            "Your password is weak. Try another password! Add more characters, uppercase letters, numbers and special symbols.";
     } else if (score <= 4) {
         strengthText.textContent = "Medium";
         strengthFill.style.width = "65%";
         strengthFill.style.backgroundColor = "#f39c12";
-        suggestion.textContent =
-            "Your password is medium. Try improving it by adding the missing requirements.";
     } else {
         strengthText.textContent = "Strong";
         strengthFill.style.width = "100%";
         strengthFill.style.backgroundColor = "#27ae60";
+    }
+
+    if (missingSuggestions.length > 0) {
         suggestion.textContent =
-            "Great! Your password meets all five requirements.";
+            "Your password needs improvement. " +
+            missingSuggestions.join(" ") +
+            " Also, use a password that you have not used on other accounts.";
+    } else {
+        suggestion.textContent =
+            "Great! Your password meets all five requirements. " +
+            "Remember to use a unique password that you have not used on other accounts.";
     }
 }
 
-// Check when typing
 passwordInput.addEventListener("input", checkPassword);
-
-// Check when button is clicked
 checkButton.addEventListener("click", checkPassword);
 
