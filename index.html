@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,120 +7,98 @@
     <title>Password Strength Analyzer</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <div class="container">
-
         <h1>Password Strength Analyzer</h1>
+        <p class="subtitle">Check how strong and secure your password is.</p>
 
-        <p class="subtitle">
-            Check how strong your password is and get suggestions to improve it.
-        </p>
-
-        <!-- Password Input -->
-        <div class="password-section">
-            <label for="password">Enter Your Password</label>
-
-            <div class="password-input">
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Create your own password"
-                    autocomplete="new-password"
-                >
-
-                <button type="button" id="togglePassword">
-                    Show
-                </button>
-            </div>
+        <div class="password-box">
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="off"
+            >
+            <button type="button" id="togglePassword">Show</button>
         </div>
 
-        <!-- Password Strength -->
-        <div class="strength-section">
-            <div class="strength-heading">
-                <h3>Password Strength</h3>
-                <span id="strengthText">Not Entered</span>
-            </div>
+        <button type="button" id="checkButton">Check Password</button>
 
+        <div class="strength-section">
+            <h3>Password Strength</h3>
             <div class="strength-bar">
                 <div id="strengthFill"></div>
             </div>
+            <p id="strengthText">Not checked yet</p>
         </div>
 
-        <!-- Password Requirements -->
         <div class="requirements">
             <h3>Password Requirements</h3>
-
-            <ul>
-                <li id="length">At least 8 characters</li>
-                <li id="uppercase">One uppercase letter (A-Z)</li>
-                <li id="lowercase">One lowercase letter (a-z)</li>
-                <li id="number">One number (0-9)</li>
-                <li id="special">One special character (@, #, $, etc.)</li>
-            </ul>
+            <p id="length">❌ At least 8 characters</p>
+            <p id="uppercase">❌ One uppercase letter</p>
+            <p id="lowercase">❌ One lowercase letter</p>
+            <p id="number">❌ One number</p>
+            <p id="special">❌ One special character</p>
         </div>
 
-        <!-- Suggestions -->
-        <div class="suggestion-box">
+        <div class="suggestion-section">
             <h3>Suggestions</h3>
-
-            <p id="suggestion">
-                Enter your password to check its strength.
-            </p>
+            <div id="suggestion">
+                <p>Enter a password and click Check Password.</p>
+            </div>
         </div>
 
-        <!-- Check Password Button -->
-        <button type="button" id="generateButton">
-            Check Password
-        </button>
+        <!-- Stronger Password Alternative -->
+        <div id="alternativeSection" class="alternative-section" style="display: none;">
+            <h3>Stronger Password Alternative</h3>
+            <p>Try this randomly generated password:</p>
 
-        <!-- Password Security Information -->
-        <section class="security-info">
+            <div class="alternative-password-box">
+                <span id="alternativePassword"></span>
+            </div>
 
-            <h2>Password Security & Basic Cryptography</h2>
+            <button type="button" id="copyAlternative">Copy Password</button>
+            <button type="button" id="generateAlternative">Generate Another</button>
+            <p id="copyMessage"></p>
+        </div>
+
+        <div class="security-section">
+            <h2>Password Security Information</h2>
 
             <div class="security-card">
-                <h3>1. Password Hashing</h3>
-
+                <h3>Password Hashing</h3>
                 <p>
                     Hashing converts a password into a fixed-length value.
-                    Secure password storage uses algorithms such as Argon2,
-                    bcrypt or scrypt instead of storing plain-text passwords.
+                    Secure systems use algorithms such as Argon2, bcrypt,
+                    or scrypt to store passwords safely.
                 </p>
             </div>
 
             <div class="security-card">
-                <h3>2. Encryption</h3>
-
+                <h3>Password Encryption</h3>
                 <p>
-                    Encryption converts readable information into an
-                    unreadable format using a key. It helps protect sensitive
-                    information during storage and communication.
+                    Encryption converts information into a protected form
+                    that can be converted back using the correct key.
                 </p>
             </div>
 
             <div class="security-card">
-                <h3>3. Password Reuse Prevention</h3>
-
+                <h3>Password Reuse Prevention</h3>
                 <p>
-                    Always use a different password for each account.
-                    Reusing passwords can put multiple accounts at risk.
-                    This website provides a reminder but does not
-                    automatically check previously used passwords.
+                    Reusing passwords across multiple websites can increase
+                    security risks. Use a different password for each account.
                 </p>
             </div>
+        </div>
 
-        </section>
-
-        <!-- Footer -->
-        <p class="footer">
-            Create strong and unique passwords to protect your accounts.
-        </p>
-
+        <footer>
+            <p>Created for Password Security Awareness</p>
+        </footer>
     </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>
+
+
