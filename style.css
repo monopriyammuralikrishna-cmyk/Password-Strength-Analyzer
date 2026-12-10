@@ -3,159 +3,303 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
+    font-family: Arial, sans-serif;
+    background: #e8e6ff;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #dceeff, #e9e1ff);
-    padding: 20px;
+    padding: 30px 15px;
 }
+
+/* Main Container */
 
 .container {
     width: 100%;
-    max-width: 480px;
+    max-width: 600px;
     background: white;
-    padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
+
+/* Heading */
 
 h1 {
     text-align: center;
-    color: #263b70;
-    font-size: 27px;
+    color: #263b65;
+    font-size: 32px;
     margin-bottom: 12px;
 }
 
 .subtitle {
     text-align: center;
     color: #777;
-    margin-bottom: 30px;
+    font-size: 18px;
+    margin-bottom: 35px;
 }
+
+/* Original Password Input */
 
 .password-box {
     display: flex;
-    gap: 8px;
-    margin-bottom: 25px;
+    gap: 10px;
+    margin-bottom: 30px;
 }
 
 .password-box input {
     flex: 1;
     min-width: 0;
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
+    padding: 17px;
+    border: 1px solid #496bd4;
+    border-radius: 12px;
+    font-size: 16px;
     outline: none;
 }
 
 .password-box input:focus {
-    border-color: #4169e1;
+    border: 2px solid #4169e1;
 }
 
 .password-box button {
-    padding: 12px;
+    padding: 12px 18px;
+    background: #e9edff;
+    color: #3455a4;
     border: none;
-    border-radius: 8px;
-    background: #e7edff;
-    color: #3157b7;
+    border-radius: 10px;
     cursor: pointer;
+    font-size: 15px;
 }
 
-.strength-info {
+/* Strength Section */
+
+.strength-section {
+    margin-bottom: 30px;
+}
+
+.strength-heading {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.strength-heading h3 {
     color: #444;
-    font-weight: bold;
+    font-size: 19px;
 }
 
 #strengthText {
-    color: #888;
+    font-size: 18px;
+    font-weight: bold;
+    color: #27ae60;
 }
 
 .strength-bar {
     width: 100%;
-    height: 10px;
+    height: 13px;
     background: #e5e5e5;
-    border-radius: 10px;
+    border-radius: 20px;
     overflow: hidden;
-    margin-bottom: 25px;
 }
 
 #strengthFill {
     width: 0%;
     height: 100%;
     background: #e74c3c;
-    transition: 0.3s;
+    border-radius: 20px;
+    transition: width 0.3s ease;
 }
+
+/* Password Requirements */
 
 .requirements {
-    background: #f7f8fc;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    background: #f5f6fa;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
 }
 
-.requirements h3,
-.suggestions h3 {
-    color: #263b70;
-    margin-bottom: 14px;
+.requirements h2 {
+    color: #30476e;
+    font-size: 22px;
+    margin-bottom: 18px;
 }
 
-.requirements p {
+.requirements ul {
+    list-style: none;
+}
+
+.requirements li {
+    margin-bottom: 15px;
+    font-size: 16px;
     color: #d9534f;
-    margin: 10px 0;
-    font-size: 14px;
 }
+
+/* Suggestions */
 
 .suggestions {
-    padding: 15px;
     background: #fff8e8;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.suggestions h2 {
+    color: #30476e;
+    font-size: 22px;
+    margin-bottom: 15px;
 }
 
 .suggestions p {
     color: #555;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
 }
 
+/* Generate Password Button */
+
 #generateButton {
     width: 100%;
-    padding: 15px;
+    padding: 17px;
     background: #4169e1;
     color: white;
     border: none;
-    border-radius: 9px;
-    font-size: 16px;
+    border-radius: 12px;
+    font-size: 18px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background 0.3s;
 }
 
 #generateButton:hover {
-    background: #294bb0;
+    background: #304fc0;
 }
 
-.footer {
-    text-align: center;
-    margin-top: 22px;
-    color: #888;
+/* Generated Password Section */
+
+.generated-box {
+    margin-top: 25px;
+    padding: 22px;
+    background: #eaf8ef;
+    border: 1px solid #a8dfb8;
+    border-radius: 12px;
+}
+
+.generated-box h2 {
+    color: #207443;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.generated-box p {
+    color: #466451;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Generated Password Input */
+
+.generated-password {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.generated-password input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #a8dfb8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+#copyButton {
+    padding: 13px 18px;
+    background: #25834c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#copyButton:hover {
+    background: #176638;
+}
+
+#copyMessage {
+    margin-top: 12px;
+    color: #207443;
     font-size: 13px;
 }
 
-@media (max-width: 500px) {
+/* Hide Generated Section */
+
+.generated-box[hidden] {
+    display: none;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 15px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
     .container {
-        padding: 23px;
+        padding: 25px 18px;
     }
 
     h1 {
-        font-size: 23px;
+        font-size: 25px;
     }
+
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 25px;
+    }
+
+    .requirements h2,
+    .suggestions h2 {
+        font-size: 19px;
+    }
+
+    .strength-heading h3 {
+        font-size: 16px;
+    }
+
+    #strengthText {
+        font-size: 15px;
+    }
+
+    .generated-password input {
+        font-size: 12px;
+    }
+
+    #copyButton {
+        padding: 12px;
+    }
+
 }
+
+
