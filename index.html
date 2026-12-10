@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,10 +14,12 @@
     <div class="container">
 
         <h1>Password Strength Analyzer</h1>
+
         <p class="subtitle">
             Check how strong your password is and get suggestions to improve it.
         </p>
 
+        <!-- Password Input -->
         <div class="password-section">
             <label for="password">Enter Your Password</label>
 
@@ -34,6 +37,7 @@
             </div>
         </div>
 
+        <!-- Password Strength -->
         <div class="strength-section">
             <div class="strength-heading">
                 <h3>Password Strength</h3>
@@ -45,6 +49,7 @@
             </div>
         </div>
 
+        <!-- Password Requirements -->
         <div class="requirements">
             <h3>Password Requirements</h3>
 
@@ -57,19 +62,61 @@
             </ul>
         </div>
 
+        <!-- Suggestions -->
         <div class="suggestion-box">
             <h3>Suggestions</h3>
+
             <p id="suggestion">
                 Enter your password to check its strength.
             </p>
         </div>
 
+        <!-- Check Password Button -->
         <button type="button" id="generateButton">
             Check Password
         </button>
 
+        <!-- Password Security Information -->
+        <section class="security-info">
+
+            <h2>Password Security & Basic Cryptography</h2>
+
+            <div class="security-card">
+                <h3>1. Password Hashing</h3>
+
+                <p>
+                    Hashing converts a password into a fixed-length value.
+                    Secure password storage uses algorithms such as Argon2,
+                    bcrypt or scrypt instead of storing plain-text passwords.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <h3>2. Encryption</h3>
+
+                <p>
+                    Encryption converts readable information into an
+                    unreadable format using a key. It helps protect sensitive
+                    information during storage and communication.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <h3>3. Password Reuse Prevention</h3>
+
+                <p>
+                    Always use a different password for each account.
+                    Reusing passwords can put multiple accounts at risk.
+                    This website provides a reminder but does not
+                    automatically check previously used passwords.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
         <p class="footer">
-            Create a strong password to help protect your accounts.
+            Create strong and unique passwords to protect your accounts.
         </p>
 
     </div>
@@ -78,4 +125,3 @@
 
 </body>
 </html>
-
