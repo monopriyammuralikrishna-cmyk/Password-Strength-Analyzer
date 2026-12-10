@@ -1,0 +1,161 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #dceeff, #e9e1ff);
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+    text-align: center;
+    color: #263b70;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.password-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.password-box input:focus {
+    border-color: #4169e1;
+}
+
+.password-box button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #e7edff;
+    color: #3157b7;
+    cursor: pointer;
+}
+
+.strength-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #444;
+    font-weight: bold;
+}
+
+#strengthText {
+    color: #888;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#strengthFill {
+    width: 0%;
+    height: 100%;
+    background: #e74c3c;
+    transition: 0.3s;
+}
+
+.requirements {
+    background: #f7f8fc;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.requirements h3,
+.suggestions h3 {
+    color: #263b70;
+    margin-bottom: 14px;
+}
+
+.requirements p {
+    color: #d9534f;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.suggestions {
+    padding: 15px;
+    background: #fff8e8;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.suggestions p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#generateButton {
+    width: 100%;
+    padding: 15px;
+    background: #4169e1;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#generateButton:hover {
+    background: #294bb0;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 23px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
